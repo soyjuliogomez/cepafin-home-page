@@ -23,10 +23,8 @@ function readCents(value) {
   return cents > 0 && Number.isSafeInteger(cents * 103) ? cents : null;
 }
 
-function sizeAmount(element, value) {
-  const length = value.length;
-  element.style.setProperty('--size', Math.min(44, 330 / Math.max(1,length)) + 'px');
-  if (element === send) element.style.setProperty('--amount-width', Math.max(1,length * .99) + 'ch');
+function updateSendWidth() {
+  send.style.setProperty('--amount-width', Math.max(1, send.value.length) + 'ch');
 }
 
 function refresh() {
@@ -38,18 +36,16 @@ function refresh() {
   for (const key of ['base','service','fees','total']) {
     byId(key).textContent = quote ? money(quote[key]) + ' USD' : '—';
   }
-  byId('received').textContent = quote ? quote.received : '—';
+  byId('received').textContent = quote ? quote.received.replace(/\.00$/, '').replace(/(\.\d)0$/, '$1') : '—';
   byId('receive-currency').textContent = destination.currency;
   byId('exchange-rate').textContent = '1 USD = ' + destination.rate.toLocaleString('en-US') + ' ' + destination.currency + ' · Reference rate, Dec 1, 2026';
-  sizeAmount(send,send.value);
-  sizeAmount(byId('received'),byId('received').textContent);
+  updateSendWidth();
 }
 
 send.addEventListener('input', refresh);
 send.addEventListener('focus', () => {
   if (readCents(send.value) !== null) send.value = send.value.replaceAll(',', '');
-  send.select();
-  sizeAmount(send,send.value);
+  updateSendWidth();
 });
 send.addEventListener('blur', () => {
   const cents = readCents(send.value);
