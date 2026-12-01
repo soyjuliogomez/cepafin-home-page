@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#fff4fc"><title>Transfer estimate · Flamingo</title>
+<link rel="stylesheet" href="style.css"><script defer src="trails.js"></script><script defer src="destination.js"></script><script defer src="quote.js"></script>
+<link rel="stylesheet" href="nav.css"><script defer src="nav.js"></script>
+</head>
+<body id="home">
+<svg width="0" height="0" aria-hidden="true" focusable="false" style="position:absolute;pointer-events:none" xmlns="http://www.w3.org/2000/svg">
+  <defs><filter id="nav-refraction" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
+    <feImage id="nav-lens-map" x="0" y="0" width="100%" height="100%" preserveAspectRatio="none" result="normals"/>
+    <feDisplacementMap in="SourceGraphic" in2="normals" scale="16.5" xChannelSelector="R" yChannelSelector="G" result="warm"/>
+    <feDisplacementMap in="SourceGraphic" in2="normals" scale="16" xChannelSelector="R" yChannelSelector="G" result="neutral"/>
+    <feDisplacementMap in="SourceGraphic" in2="normals" scale="15.5" xChannelSelector="R" yChannelSelector="G" result="cool"/>
+    <feColorMatrix in="warm" values="1 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 1 0" result="r"/>
+    <feColorMatrix in="neutral" values="0 0 0 0 0  0 1 0 0 0  0 0 0 0 0  0 0 0 1 0" result="g"/>
+    <feColorMatrix in="cool" values="0 0 0 0 0  0 0 0 0 0  0 0 1 0 0  0 0 0 1 0" result="b"/>
+    <feBlend in="r" in2="g" mode="screen" result="rg"/><feBlend in="rg" in2="b" mode="screen"/>
+  </filter></defs>
+</svg>
+<nav class="topnav" aria-label="Main navigation">
+  <div class="nav-glass" aria-hidden="true"></div>
+  <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-groups" aria-label="Open navigation"><span></span><span></span></button>
+  <div id="nav-groups" class="nav-groups"></div>
+  <a class="nav-logo" href="#home" aria-label="Cepafin home"><img src="assets/cepafin-logo.svg" alt="Cepafin"></a>
+  <div class="nav-actions">
+    <button class="signup" type="button" data-preview="Sign up">Sign up <img src="assets/signup-arrow.svg" alt=""></button>
+    <button class="signin" type="button" data-preview="Sign in">Sign in</button>
+  </div>
+</nav>
+<dialog id="nav-preview" aria-labelledby="nav-preview-title">
+  <h2 id="nav-preview-title"></h2><p id="nav-preview-copy"></p>
+  <form method="dialog"><button class="cta">Close</button></form>
+</dialog>
+<main class="hero">
+<canvas aria-hidden="true" id="trails"></canvas>
+<header><h1>Step into your financial<br class="desktop"> world, the Cepa way.</h1><p>Reliable cross-border transfers engineered for speed</p></header>
+<section id="estimate" class="quote" aria-labelledby="quote-title">
+<img class="coin coin-left" src="assets/coin.png" alt=""><img class="coin coin-right" src="assets/coin.png" alt="">
+<div class="glass">
+<h2 id="quote-title">Transfer estimate</h2>
+<div class="amounts">
+<div class="pane"><div class="origin"><img src="assets/us.png" alt="">United States</div>
+<label for="send">You send</label><div class="money"><input id="send" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="1,000.00" aria-describedby="error"><span>USD</span></div>
+<div class="presets"><button data-amount="100">$100</button><button data-amount="500">$500</button><button data-amount="1000">$1,000</button></div>
+</div>
+<div class="pane arrival">
+<button type="button" id="country" class="destination" role="combobox" aria-label="Destination country, Ecuador" aria-expanded="false" aria-haspopup="listbox" aria-controls="country-list">
+  <img id="flag" src="assets/flags/ec.png" alt=""><span id="country-name">Ecuador</span><img class="chevron" src="assets/chevron.png" alt="">
+</button>
+<label for="received">They receive</label>
+<div class="money"><output id="received">1,000.00</output><span id="receive-currency">USD</span></div>
+<p id="exchange-rate"></p>
+</div></div>
+<p id="error" role="status" hidden>Enter a positive USD amount with up to two decimal places.</p>
+<div class="fees"><div><span>Transfer fee</span><span id="base"></span></div><div><span>Service fee (3%)</span><span id="service"></span></div><div><span>Total fees</span><strong id="fees"></strong></div><div class="total"><b>You pay</b><strong id="total"></strong></div></div>
+<button id="review" class="cta">Send money <img width="32" height="32" alt="" src="assets/arrow.png"></button>
+</div></section></main>
+<dialog id="summary" aria-labelledby="summary-title"><h2 id="summary-title">Transfer summary</h2><p id="route"></p><div id="summary-values" class="fees"></div><p class="note">This is an estimate. No money has been sent.</p><form method="dialog"><button class="cta">Back to estimate</button></form></dialog>
+<div id="country-list" role="listbox" aria-label="Destination country" hidden></div>
+</body></html>
