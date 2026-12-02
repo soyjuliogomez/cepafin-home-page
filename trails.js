@@ -50,7 +50,7 @@
     }
     const fill=paint([[0,accent + '00'],[.36,accent + '3b'],[.76,accent + '99'],[.94,accent + 'ba'],[1,accent]]);
     trace([...left,...right.reverse()]);ctx.closePath();ctx.fillStyle=fill;
-    ctx.shadowColor='rgba(255,255,255,.85)';ctx.shadowBlur=7;ctx.fill();ctx.shadowBlur=0;
+    ctx.shadowColor=accent + 'd9';ctx.shadowBlur=7;ctx.fill();ctx.shadowBlur=0;
     ctx.strokeStyle=paint([[0,accent + '00'],[.35,accent + '50'],[.83,accent + 'cc'],[1,accent]]);ctx.lineWidth=1;ctx.stroke();
     const strokes=[
       [core,2.2,[[0,accent + '00'],[.67,accent + '99'],[.89,accent],[1,accent]]],
