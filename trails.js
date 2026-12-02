@@ -3,6 +3,7 @@
   const canvas = document.getElementById('trails');
   const ctx = canvas.getContext('2d');
   if (!ctx) return;
+  const accent = getComputedStyle(canvas).getPropertyValue('--hero-accent').trim();
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   let width, height, frame, visible = true, elapsed = 0, previous;
   const streams = [
@@ -47,14 +48,14 @@
       ctx.beginPath(); ctx.moveTo(points[0].x,points[0].y);
       for(let i=1;i<points.length;i++) ctx.lineTo(points[i].x,points[i].y);
     }
-    const fill=paint([[0,'#ffffff00'],[.36,'#ffffff3b'],[.76,'#ffffff99'],[.94,'#ffffffba'],[1,'#ffffff']]);
+    const fill=paint([[0,accent + '00'],[.36,accent + '3b'],[.76,accent + '99'],[.94,accent + 'ba'],[1,accent]]);
     trace([...left,...right.reverse()]);ctx.closePath();ctx.fillStyle=fill;
     ctx.shadowColor='rgba(255,255,255,.85)';ctx.shadowBlur=7;ctx.fill();ctx.shadowBlur=0;
-    ctx.strokeStyle=paint([[0,'#ffffff00'],[.35,'#ffffff50'],[.83,'#ffffffcc'],[1,'#fff']]);ctx.lineWidth=1;ctx.stroke();
+    ctx.strokeStyle=paint([[0,accent + '00'],[.35,accent + '50'],[.83,accent + 'cc'],[1,accent]]);ctx.lineWidth=1;ctx.stroke();
     const strokes=[
-      [core,2.2,[[0,'#ffffff00'],[.67,'#ffffff99'],[.89,'#ffffff'],[1,'#ffffff']]],
-      [filament,1,[[0,'#ffffff00'],[.65,'#ffffff77'],[1,'#ffffff00']]],
-      [glint,1.7,[[0,'#ffffff00'],[.52,'#ffffff55'],[.88,'#fff'],[1,'#fff']]]
+      [core,2.2,[[0,accent + '00'],[.67,accent + '99'],[.89,accent],[1,accent]]],
+      [filament,1,[[0,accent + '00'],[.65,accent + '77'],[1,accent + '00']]],
+      [glint,1.7,[[0,accent + '00'],[.52,accent + '55'],[.88,accent],[1,accent]]]
     ];
     for(const [points,w,stops] of strokes){trace(points);ctx.strokeStyle=paint(stops);ctx.lineWidth=w;ctx.stroke();}
   }
@@ -69,7 +70,7 @@
           if(j===0) ctx.moveTo(x,p.y); else ctx.lineTo(x,p.y);
         }
         ctx.lineWidth=lane ? .65 : 1;
-        ctx.strokeStyle=lane ? '#ffffff12' : '#ffffff26';ctx.stroke();
+        ctx.strokeStyle=lane ? accent + '12' : accent + '26';ctx.stroke();
       }
       const head=(elapsed*stream.speed + stream.phase)%1;
       ribbon(stream,head);
