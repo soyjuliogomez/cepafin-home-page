@@ -14,7 +14,7 @@ body { background: #f9feff; padding: calc(var(--nav-top) + 96px) 0 var(--page-gu
 }
 .nav-glass {
   position: absolute; inset: 0; z-index: -1; pointer-events: none; overflow: hidden;
-  border-radius: inherit; background-color: rgba(255,255,255,.16);
+  border-radius: inherit; background-color: rgba(255,255,255,.76);
   background-image: linear-gradient(135deg,rgba(255,255,255,.24), transparent 39%,rgba(255,255,255,.12));
   -webkit-backdrop-filter: blur(28px) saturate(125%); backdrop-filter: blur(28px) saturate(125%);
   box-shadow: inset 1px 1px 2px #ffffffda, inset 3px 5px 12px #34313b08, inset -1px -2px 3px #ffffffe0, 0 3px 12px #38272b06;
