@@ -481,8 +481,26 @@ h2{font-size:24px}
 #controls>summary span{display:none;font-size:20px;line-height:1;margin-left:auto;font-weight:500}
 #controls[open]>summary span{display:block}
 #controls[open]>summary{border-bottom:1px solid #39022a13;font-size:14px}
-#controls .edit-inner{width:300px;max-width:100%;padding:17px 18px;overflow-y:auto;max-height:calc(100dvh - 100px);overscroll-behavior:contain}
-#controls button,#controls select,.upload-row span{padding:10px;display:block;border:1px solid #44173324;border-radius:11px;font-size:13px;font-weight:600;text-align:center;background:#fffeff;width:100%;line-height:1.35;cursor:pointer}
+#controls .edit-inner{width:300px;max-width:100%;padding:17px 18px;overflow-y:auto;max-height:calc(100vh - 100px);max-height:calc(100dvh - 100px);overscroll-behavior:contain}
+#controls button{padding:10px;display:block;border:1px solid #44173324;border-radius:11px;font-size:13px;font-weight:600;text-align:center;background:#fffeff;width:100%;line-height:1.35;cursor:pointer}
+#controls summary:focus-visible{outline:2px solid #b82944;outline-offset:-3px;border-radius:12px}
+#flow-tuner summary{font-weight:600;cursor:pointer}
+#flow-tuner label,#flow-tuner output{font-size:12px;margin-top:14px;line-height:18px}
+#flow-tuner label{display:inline-block;color:#503348}
+#flow-tuner output{float:right;font-weight:650;font-variant-numeric:tabular-nums}
+#flow-tuner input{display:block;width:100%;margin:2px 0 0;min-height:24px;accent-color:#e04060;cursor:pointer}
+#controls #flow-reset{margin-top:14px;color:#8d2144;background:#fbeef4;border:0}
+#controls #flow-reset:hover{background:#fce2ed}
+@media(max-width:500px){#controls{bottom:max(env(safe-area-inset-bottom),10px);left:10px}#controls>summary{padding:10px 13px;font-size:12px}}
+
+@media(max-width:550px){
+  #controls:not([open])>summary{font-size:0;gap:0;padding:13px}
+}
+
+</style>
+<style>
+#controls #flow-tuner{border-bottom:1px solid #3703231f;padding-bottom:15px;margin-bottom:15px}
+#controls select,#controls .upload-row span{padding:10px;display:block;border:1px solid #44173324;border-radius:11px;font-size:13px;font-weight:600;text-align:center;background:#fffeff;width:100%;line-height:1.35;cursor:pointer}
 #controls select{text-align:left;color:#320529;margin:8px 0 10px;padding:9px}
 #controls p{font-size:12px;color:#684e60;margin:11px 0 0}
 #controls #art-save{background:#360f2e;color:white}
@@ -496,17 +514,7 @@ h2{font-size:24px}
 #controls .upload-row label:hover span{background:#fce2ed}
 #controls .upload-row input{position:absolute;opacity:0;inset:0;width:100%;height:100%;cursor:pointer}
 #controls .upload-row input:focus-visible+span{outline:2px solid #b82944}
-#flow-tuner{border-top:1px solid #3703231f;padding:12px 0 13px}
-#flow-tuner summary{cursor:pointer;font-weight:600}
-#flow-tuner label{display:block;margin:10px 0 0;font-size:12px}
-#flow-tuner input{display:block;margin:5px 0;width:100%;accent-color:#e04060;cursor:pointer}
-#flow-tuner output{float:right;font-weight:600;font-variant-numeric:tabular-nums}
 #editor-note:not(:empty){color:#8d2144;margin-bottom:10px;font-size:12px}
-@media(max-width:500px){#controls{bottom:10px;left:10px}#controls>summary{padding:10px 13px;font-size:12px}}
-
-@media(max-width:550px){
-  #controls:not([open])>summary{font-size:0;gap:0;padding:12px}
-}
 
 </style>
 </head>
@@ -617,6 +625,18 @@ h2{font-size:24px}
     Personalizar <span aria-hidden="true">×</span>
   </summary>
   <div class="edit-inner">
+    <details id="flow-tuner" open>
+      <summary>Flujo de luz</summary>
+      <label for="linesPerSide">Líneas por lado</label><output for="linesPerSide"></output>
+      <input id="linesPerSide" type="range" min="0" max="6" step="1">
+      <label for="centerRate">Líneas centrales por segundo</label><output for="centerRate"></output>
+      <input id="centerRate" type="range" min="0" max="6" step="0.1">
+      <label for="gravity">Gravedad</label><output for="gravity"></output>
+      <input id="gravity" type="range" min="0" max="180" step="0.01">
+      <label for="farWidthRatio">Ancho del tramo lejano</label><output for="farWidthRatio"></output>
+      <input id="farWidthRatio" type="range" min="0.3" max="0.9" step="0.01">
+      <button type="button" id="flow-reset">Restablecer valores</button>
+    </details>
     <label for="edit-card">Diseño de la tarjeta <span id="edit-kind">virtual</span></label>
     <select id="edit-card"></select>
     <div class="upload-row">
@@ -625,12 +645,6 @@ h2{font-size:24px}
     </div>
     <p>SVG, PNG, JPG o WebP. Usa imágenes de 856 × 540 px o del mismo formato. Cambia entre Virtual y Physical para editar cada versión.</p>
     <button type="button" id="art-reset">Restaurar este diseño</button>
-    <details id="flow-tuner">
-      <summary>Flujo de luz</summary>
-      <label>Ancho del tramo lejano<output>0.59</output><input id="farWidthRatio" type="range" min=".3" max=".9" step=".01" value=".59"></label>
-      <label>Gravedad<output>78.48</output><input id="gravity" type="range" min="0" max="180" step=".01" value="78.48"></label>
-      <label>Líneas centrales por segundo<output>2.1</output><input id="centerRate" type="range" min="0" max="6" step=".1" value="2.1"></label>
-    </details>
     <div id="editor-note" role="status"></div>
     <button type="button" id="art-save">Guardar copia HTML</button>
     <p>Los cambios se guardan solo en tu copia. Usa maquetas sin datos personales.</p>
@@ -640,6 +654,10 @@ h2{font-size:24px}
 <script>
 const pilotTemplate='<!doctype html>\n'+document.documentElement.outerHTML;
 const pilotState=JSON.parse(document.getElementById('card-art').textContent);
+for(const slider of document.querySelectorAll('#flow-tuner input')){
+  const value=pilotState.flow?.[slider.id];
+  if(Number.isFinite(value))slider.defaultValue=String(value);
+}
 
 ;
 // Edit these values and reload. Widths are ratios, distances are CSS pixels.
@@ -681,6 +699,18 @@ const FLOW_CONFIG = {
     const u=t/r;
     return r*u*u*u*(1-u/2)/(1-r);
   }
+  // Gravity changes the time along the arc, not the shape or lighting.
+  function updateTravelTime(){
+    let prev;
+    travelTime=0;
+    for(const p of points){
+      // Energy conservation along the 3D guide, including the shallow bend.
+      p.v=Math.sqrt(c.speed**2+2*c.gravity*(p.Y+H/2));
+      if(prev) travelTime+=2*Math.hypot(p.Y-prev.Y,p.z-prev.z)/(p.v+prev.v);
+      p.s=travelTime;
+      prev=p;
+    }
+  }
   function build(){
     w=canvas.clientWidth; h=canvas.clientHeight; H=canvas.parentElement.clientHeight;
     const d=Math.min(devicePixelRatio||1,1.65,Math.sqrt(7600000/(w*h)));
@@ -700,17 +730,13 @@ const FLOW_CONFIG = {
       const r=document.querySelector(selector).getBoundingClientRect();
       return [r.left-origin.left,r.top-origin.top,r.right-origin.left,r.bottom-origin.top];
     });
-    points=[]; travelTime=0;
+    points=[];
     for(let y=0;y<=h;y++){
       const scale=1-(1-ratio)*bend((y-start)/span);
-      const z=f*(1/scale-1), Y=(y-H/2)/scale, prev=points[y-1];
-      // Gravity acts along world Y. The guide supplies the normal force.
-      // Energy conservation gives speed at each height. Integrate travel
-      // time along the actual 3D arc, including its nearly horizontal part.
-      const v=Math.sqrt(c.speed**2+2*c.gravity*(Y+H/2));
-      if(prev) travelTime+=2*Math.hypot(Y-prev.Y,z-prev.z)/(v+prev.v);
-      points.push({y:H/2+Y*f/(f+z),Y,z,v,scale:f/(f+z),s:travelTime});
+      const z=f*(1/scale-1), Y=(y-H/2)/scale;
+      points.push({y:H/2+Y*f/(f+z),Y,z,scale:f/(f+z)});
     }
+    updateTravelTime();
     const surface=new Path2D();
     for(const p of points) surface.lineTo(w/2+w*.5*p.scale,p.y);
     for(let i=h;i>=0;i--) surface.lineTo(w/2-w*.5*points[i].scale,points[i].y);
@@ -758,7 +784,7 @@ const FLOW_CONFIG = {
     light.addColorStop(0,accent+'00');
     light.addColorStop(.45,accent+'25');
     light.addColorStop(1,accent+'00');
-    for (const d of [-1,1]) {
+    if(c.linesPerSide) for (const d of [-1,1]) {
       const x = w/2+d*near*ratio;
       bg.save();bg.strokeStyle=light;bg.lineWidth=2;bg.shadowBlur=18;
       bg.shadowColor=accent;bg.beginPath();bg.moveTo(x,start+span);
@@ -774,7 +800,7 @@ const FLOW_CONFIG = {
       const path=new Path2D();
       for(const p of points) path.lineTo(w/2+x*p.scale,p.y);
       bg.strokeStyle=accent+'32';bg.lineWidth=.8;bg.stroke(path);
-      lanes.push({x,i,phase:(i*.337+(side>0?.17:0))*travelTime});
+      lanes.push({x,i,phase:i*.337+(side>0?.17:0)});
     }
     canvas.style.maskImage='linear-gradient(black '+100*c.fadeStart+'%,transparent '+100*c.fadeEnd+'%)';
     canvas.parentElement.classList.add('ready');
@@ -812,7 +838,7 @@ const FLOW_CONFIG = {
     ctx.clearRect(0,0,w,h);ctx.drawImage(base,0,0,w,h);
     for(const lane of lanes){
       const period=2.35+.23*lane.i;
-      const offset=((lane.phase-time)%period+period)%period;
+      const offset=((lane.phase*travelTime-time)%period+period)%period;
       for(let head=offset-period;head<travelTime;head+=period)
         pulse(lane,head,.61+.09*lane.i);
     }
@@ -835,9 +861,53 @@ const FLOW_CONFIG = {
   }
   function sync(){
     cancelAnimationFrame(frame);last=0;
-    if(visible&&!document.hidden&&!still.matches)frame=requestAnimationFrame(tick);
+    if(visible&&!document.hidden&&!still.matches&&(c.linesPerSide||c.centerRate))frame=requestAnimationFrame(tick);
     else if(points)draw();
   }
+  // Use the same controls in the site and the downloadable review copy.
+  const controls=document.getElementById('controls');
+  const sliders=controls.querySelectorAll('#flow-tuner input[type=range]');
+  const defaults={...c};
+  let pendingBuild;
+  function apply(slider){
+    c[slider.id]=slider.valueAsNumber;
+    controls.querySelector('output[for="'+slider.id+'"]').value=slider.value;
+  }
+  function rebuild(){
+    pendingBuild=null;
+    build();
+    sync();
+  }
+  for(const slider of sliders){
+    // Only exported previews supply an initial value of their own.
+    slider.value=slider.defaultValue || defaults[slider.id];
+    apply(slider);
+    slider.addEventListener('input',()=>{
+      apply(slider);
+      if(slider.id==='linesPerSide'||slider.id==='farWidthRatio'){
+        // Limit expensive background rebuilds during a continuous drag.
+        pendingBuild ??= setTimeout(rebuild,80);
+      }else{
+        if(slider.id==='gravity')updateTravelTime();
+        if(slider.id==='centerRate'||still.matches)sync();
+      }
+    });
+  }
+  document.getElementById('flow-reset').addEventListener('click',()=>{
+    clearTimeout(pendingBuild);
+    for(const slider of sliders){
+      slider.value=defaults[slider.id];
+      apply(slider);
+    }
+    rebuild();
+  });
+  document.addEventListener('keydown',event=>{
+    if(event.key==='Escape'&&controls.open){
+      controls.open=false;
+      controls.querySelector('summary').focus({preventScroll:true});
+    }
+  });
+
   // The same projected stream crosses the join from the deck to the hero.
   const zone=document.querySelector('#cards');
   const resize=new ResizeObserver(()=>{
@@ -851,20 +921,6 @@ const FLOW_CONFIG = {
   new IntersectionObserver(([e])=>{visible=e.isIntersecting;sync()}).observe(canvas);
   still.addEventListener('change',sync);
   document.addEventListener('visibilitychange',sync);
-  let pendingBuild;
-  for(const slider of document.querySelectorAll('#flow-tuner input')){
-    const saved=pilotState.flow?.[slider.id];
-    if(Number.isFinite(saved))slider.value=String(saved);
-    function adjust(){
-      c[slider.id]=+slider.value;
-      slider.previousElementSibling.value=slider.value;
-    }
-    adjust();
-    slider.addEventListener('input',()=>{
-      adjust();clearTimeout(pendingBuild);
-      pendingBuild=setTimeout(build,80);
-    });
-  }
   build();sync();
 })();
 
@@ -1502,7 +1558,6 @@ document.querySelector('#download').onclick = () => {
     document.body.append(a);a.click();a.remove();
     setTimeout(()=>URL.revokeObjectURL(a.href),30000);
   };
-  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&editor.open)editor.open=false});
   if(Number.isInteger(pilotState.selected) && !location.hash){
     document.fonts.ready.then(()=>requestAnimationFrame(goToCards));
   }
