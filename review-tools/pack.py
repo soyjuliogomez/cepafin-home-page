@@ -11,6 +11,7 @@ parts=re.findall(r'<script src="(.*?)"></script>',s)
 s=re.sub(r'<script src="(.*?)"></script>\s*','',s)
 js="""const pilotTemplate='<!doctype html>\\n'+document.documentElement.outerHTML;
 const pilotState=JSON.parse(document.getElementById('card-art').textContent);
+if(pilotState.language)document.documentElement.dataset.initialLanguage=pilotState.language;
 for(const slider of document.querySelectorAll('#flow-tuner input')){
   const value=pilotState.flow?.[slider.id];
   if(Number.isFinite(value))slider.defaultValue=String(value);

@@ -5,6 +5,12 @@
   const art=pilotState.art||{};
   const imageURL=/^data:image\/(?:png|jpeg|webp|svg\+xml);base64,[A-Za-z0-9+/]+=*$/;
   const kind=()=>section.dataset.kind;
+  function editorLabel(){
+    ui('edit-kind').textContent=kind()==='physical' ?
+      locale.text('Physical card design','Diseño de la tarjeta física') :
+      locale.text('Virtual card design','Diseño de la tarjeta virtual');
+  }
+  locale.onChange(editorLabel);
   function showEdits(){
     designs.forEach((d,i)=>{
       for(const type of ['virtual','physical']){
@@ -17,7 +23,7 @@
       objects[i].faces[0].classList.toggle('custom',kind()==='physical'&&!!d.physicalFront);
     });
     refreshArtwork();
-    picker.value=String(active);ui('edit-kind').textContent=kind()==='physical'?'física':'virtual';
+    picker.value=String(active);editorLabel();
     ui('art-reset').disabled=!(art[active]?.[kind()+'Front']||art[active]?.[kind()+'Back']);
     note.textContent='';
   }
@@ -39,7 +45,7 @@
       const file=input.files[0], index=active, key=kind()+side;
       input.value='';
       if(!file)return;
-      note.textContent='Comprobando la imagen…';save.disabled=true;
+      note.textContent=locale.text('Checking the image…','Comprobando la imagen…');save.disabled=true;
       try{
         const url=await new Promise((resolve,reject)=>{
           const read=new FileReader();
@@ -53,9 +59,9 @@
           resetPose();if(side==='Back')flip();goToCards();
           if(innerWidth<860)editor.open=false;
         }
-        note.textContent='Imagen aplicada a '+designs[index].title+'.';
+        note.textContent=locale.text('Image applied to ','Imagen aplicada a ')+designs[index].title+'.';
       }catch{
-        note.textContent='No se pudo abrir la imagen. Prueba con un SVG, PNG, JPG o WebP válido.';
+        note.textContent=locale.text('Could not open this image. Try a valid SVG, PNG, JPG or WebP.','No se pudo abrir la imagen. Prueba con un SVG, PNG, JPG o WebP válido.');
       }finally{save.disabled=false}
     };
   }
@@ -66,7 +72,7 @@
   save.onclick=()=>{
     const flow=Object.fromEntries([...editor.querySelectorAll('input[type=range]')].map(e=>[e.id,+e.value]));
     const back=Math.cos(pose[0]*Math.PI/180)*Math.cos(pose[1]*Math.PI/180)<0;
-    const settings=JSON.stringify({art,flow,kind:kind(),selected:active,back}).replaceAll('<','\\u003c');
+    const settings=JSON.stringify({art,flow,language:document.documentElement.lang,kind:kind(),selected:active,back}).replaceAll('<','\\u003c');
     const html=pilotTemplate.replace(/(<script [^>]*id="card-art"[^>]*>)[^<]*/,(_,start)=>start+settings);
     const a=document.createElement('a');
     a.download='Cepa-Cards-Custom.html';
