@@ -74,7 +74,6 @@
     document.body.append(a);a.click();a.remove();
     setTimeout(()=>URL.revokeObjectURL(a.href),30000);
   };
-  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&editor.open)editor.open=false});
   if(Number.isInteger(pilotState.selected) && !location.hash){
     document.fonts.ready.then(()=>requestAnimationFrame(goToCards));
   }
