@@ -1,0 +1,25 @@
+<details id="controls" lang="es">
+  <summary aria-label="Personalizar" title="Personalizar">
+    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M3 7h4m6 0h8M3 17h9m6 0h3"/><circle cx="10" cy="7" r="3"/><circle cx="15" cy="17" r="3"/></svg>
+    Personalizar <span aria-hidden="true">×</span>
+  </summary>
+  <div class="edit-inner">
+    <label for="edit-card">Diseño de la tarjeta <span id="edit-kind">virtual</span></label>
+    <select id="edit-card"></select>
+    <div class="upload-row">
+      <label><input type="file" id="art-front" accept="image/svg+xml,image/png,image/jpeg,image/webp"><span>+ Frente</span></label>
+      <label><input type="file" id="art-back" accept="image/svg+xml,image/png,image/jpeg,image/webp"><span>+ Reverso</span></label>
+    </div>
+    <p>SVG, PNG, JPG o WebP. Usa imágenes de 856 × 540 px o del mismo formato. Cambia entre Virtual y Physical para editar cada versión.</p>
+    <button type="button" id="art-reset">Restaurar este diseño</button>
+    <details id="flow-tuner">
+      <summary>Flujo de luz</summary>
+      <label>Ancho del tramo lejano<output>0.59</output><input id="farWidthRatio" type="range" min=".3" max=".9" step=".01" value=".59"></label>
+      <label>Gravedad<output>78.48</output><input id="gravity" type="range" min="0" max="180" step=".01" value="78.48"></label>
+      <label>Líneas centrales por segundo<output>2.1</output><input id="centerRate" type="range" min="0" max="6" step=".1" value="2.1"></label>
+    </details>
+    <div id="editor-note" role="status"></div>
+    <button type="button" id="art-save">Guardar copia HTML</button>
+    <p>Los cambios se guardan solo en tu copia. Usa maquetas sin datos personales.</p>
+  </div>
+</details>
