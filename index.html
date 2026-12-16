@@ -6,6 +6,7 @@
 <link rel="stylesheet" href="style.css">
 <link rel="stylesheet" href="nav.css"><link rel="stylesheet" href="hero.css">
 <link rel="stylesheet" href="cards.css">
+<link rel="stylesheet" href="controls.css">
 </head>
 <body id="home">
 <nav class="topnav" aria-label="Main navigation">
@@ -108,6 +109,27 @@
 </main>
 <dialog id="summary" aria-labelledby="summary-title"><h2 id="summary-title">Transfer summary</h2><p id="route"></p><div id="summary-values" class="fees"></div><p class="note">This is an estimate. No money has been sent.</p><form method="dialog"><button class="cta">Back to estimate</button></form></dialog>
 <div id="country-list" role="listbox" aria-label="Destination country" hidden></div>
+<details id="controls" lang="es">
+  <summary aria-label="Personalizar" title="Personalizar">
+    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M3 7h4m6 0h8M3 17h9m6 0h3"/><circle cx="10" cy="7" r="3"/><circle cx="15" cy="17" r="3"/></svg>
+    Personalizar <span aria-hidden="true">×</span>
+  </summary>
+  <div class="edit-inner">
+    <details id="flow-tuner" open>
+      <summary>Flujo de luz</summary>
+      <label for="linesPerSide">Líneas por lado</label><output for="linesPerSide"></output>
+      <input id="linesPerSide" type="range" min="0" max="6" step="1">
+      <label for="centerRate">Líneas centrales por segundo</label><output for="centerRate"></output>
+      <input id="centerRate" type="range" min="0" max="6" step="0.1">
+      <label for="gravity">Gravedad</label><output for="gravity"></output>
+      <input id="gravity" type="range" min="0" max="180" step="0.01">
+      <label for="farWidthRatio">Ancho del tramo lejano</label><output for="farWidthRatio"></output>
+      <input id="farWidthRatio" type="range" min="0.3" max="0.9" step="0.01">
+      <button type="button" id="flow-reset">Restablecer valores</button>
+    </details>
+    <!-- Standalone card editor -->
+  </div>
+</details>
 <script src="trails.js"></script>
 <script src="destination.js"></script>
 <script src="quote.js"></script>

@@ -10,6 +10,17 @@ Abre `index.html` en un navegador actual. El enlace **Cepa cards** del primer me
 - **Flip card** muestra el otro lado. El botón de reinicio o el doble clic recuperan la posición inicial.
 - **Virtual** indica disponibilidad actual. **Physical** muestra el chip, el aviso de próximo lanzamiento y el formulario **Join the waitlist**.
 
+## Ajustar el flujo de luz
+
+Abre **Personalizar** en la esquina inferior izquierda. En el móvil, toca el icono de ajustes en esa misma esquina. En **Flujo de luz** puedes cambiar la animación mientras la ves.
+
+- **Líneas por lado** controla cuántas líneas recorren cada borde, de 0 a 6.
+- **Líneas centrales por segundo** ajusta la frecuencia media de las estelas interiores. En pantallas estrechas se reduce para mantener el texto legible.
+- **Gravedad** controla cuánto se desaceleran al subir. Con 0 mantienen la velocidad.
+- **Ancho del tramo lejano** acerca la parte inferior del recorrido al ensancharla.
+
+**Restablecer valores** recupera la configuración inicial. En la página principal los ajustes duran hasta que recargas la página. Para cambiar los valores iniciales del sitio, edita `FLOW_CONFIG` al principio de `trails.js`. El panel respeta la preferencia de reducir movimiento.
+
 ## Lista de espera de la tarjeta física
 
 Al abrir el archivo HTML directamente, el formulario funciona como demostración. Valida el correo y permite repetir la prueba. No registra direcciones, no hace peticiones y no incorpora el correo a las copias del editor.
@@ -55,11 +66,11 @@ Las otras propiedades opcionales son `physicalBack`, `virtualFront` y `virtualBa
 
 - **Volumen e iluminación.** `cards.js` usa 10 unidades de escena por milímetro. El modelo representa 85,60 × 53,98 × 0,76 mm, con esquinas de 3,18 mm. Las dos caras y el canto se proyectan en perspectiva con CSS 3D. La posición de `light` está fija en la escena. La orientación de la tarjeta determina la intensidad, el brillo y la sombra. La escala de pantalla cambia según el contenedor.
 - **Cristal.** `cards.css` controla el panel, sus reflejos y el desenfoque. `assets/cards/liquid.svg` dibuja las formas del fondo. Un único lienzo animado recorre la sección y el hero.
-- **Estelas.** Al inicio de `trails.js`, cambia `FLOW_CONFIG.farWidthRatio` para acercar o alejar el tramo inferior. Un valor mayor lo ensancha. `gravity` controla la desaceleración al subir y `centerRate` la frecuencia media de estelas interiores. El sistema respeta la preferencia de reducir movimiento.
+- **Estelas.** En `FLOW_CONFIG`, los controles del panel corresponden a `linesPerSide`, `centerRate`, `gravity` y `farWidthRatio`, en ese orden.
 - **Texto.** La versión inicial está en `index.html`. Los mensajes del selector están al final de `cards.js`.
 
 ## Vista previa editable
 
-Descarga [Cepa-Cards-3D.html](preview/Cepa-Cards-3D.html) y ábrelo en un navegador. El panel **Personalizar** permite cambiar las imágenes de cada tarjeta, ajustar las estelas y guardar una copia independiente. La página principal conserva la interfaz pública sin los controles de edición.
+Descarga [Cepa-Cards-3D.html](preview/Cepa-Cards-3D.html) y ábrelo en un navegador. Además de los ajustes del flujo de luz de la página principal, esta versión de **Personalizar** permite cambiar las imágenes de cada tarjeta y guardar una copia independiente con todos los ajustes.
 
 Para regenerar la vista previa después de editar la web, ejecuta `python3 review-tools/pack.py` desde la raíz del repositorio. El [editor](review-tools/README.md) funciona sin conexión y utiliza una inscripción de demostración.
