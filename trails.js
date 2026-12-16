@@ -255,6 +255,9 @@ const FLOW_CONFIG = {
   });
   resize.observe(canvas.parentElement);
   resize.observe(zone);
+  // Recalculate the quiet areas when translated copy changes the layout.
+  resize.observe(document.querySelector('header'));
+  resize.observe(document.querySelector('.quote'));
   canvas.style.height=(canvas.parentElement.offsetHeight+zone.offsetHeight)+'px';
   new IntersectionObserver(([e])=>{visible=e.isIntersecting;sync()}).observe(canvas);
   still.addEventListener('change',sync);

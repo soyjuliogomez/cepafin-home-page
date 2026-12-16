@@ -2,134 +2,166 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#410131"><title>Transfers &amp; cards · Cepafin</title>
+<meta name="theme-color" content="#410131"><title data-es="Envíos y tarjetas · Cepafin">Transfers &amp; cards · Cepafin</title>
 <link rel="stylesheet" href="style.css">
 <link rel="stylesheet" href="nav.css"><link rel="stylesheet" href="hero.css">
 <link rel="stylesheet" href="cards.css">
 <link rel="stylesheet" href="controls.css">
 </head>
 <body id="home">
-<nav class="topnav" aria-label="Main navigation">
+<nav class="topnav" aria-label="Main navigation" data-es-label="Navegación principal">
   <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-groups" aria-label="Open navigation"><span></span><span></span></button>
   <div id="nav-groups" class="nav-groups"></div>
-  <a class="nav-logo" href="#home" aria-label="Cepafin home"><img src="assets/cepafin-logo.svg" alt="Cepafin"></a>
+  <a class="nav-logo" href="#home" aria-label="Cepafin home" data-es-label="Inicio de Cepafin"><img src="assets/cepafin-logo.svg" alt="Cepafin"></a>
   <div class="nav-actions">
-    <button class="signup" type="button" data-preview="Sign up">Sign up <img src="assets/signup-arrow.svg" alt=""></button>
-    <button class="signin" type="button" data-preview="Sign in">Sign in</button>
+    <div class="language-picker">
+      <svg width="0" height="0" aria-hidden="true" class="flag-symbols" xmlns="http://www.w3.org/2000/svg">
+        <symbol id="flag-en" viewBox="0 0 26 26">
+          <path fill="#fff" d="M0 0h26v26H0z"/>
+          <path stroke="#ce263b" stroke-width="2" d="M0 1h26M0 5h26M0 9h26M0 13h26M0 17h26M0 21h26M0 25h26"/>
+          <path fill="#274683" d="M0 0h13v14H0z"/>
+          <path stroke="#fff" stroke-width="1.2" stroke-linecap="round" d="M3 3h.1m3.9 0h.1m3.9 0h.1M5 5.25h.1m3.9 0h.1M3 7.5h.1m3.9 0h.1m3.9 0h.1M5 9.75h.1m3.9 0h.1M3 12h.1m3.9 0h.1m3.9 0h.1"/>
+        </symbol>
+        <symbol id="flag-es" viewBox="0 0 26 26">
+          <path fill="#cf142b" d="M0 0h26v26H0z"/>
+          <path fill="#ffcf38" d="M0 6.5h26v13H0z"/>
+          <path fill="#a9232d" d="M6.5 11h5v4a2.5 2.5 0 0 1-5 0zM6 8.8l1.8.5L9 8l1.2 1.3 1.8-.5-.7 1.7H6.7z"/>
+          <path fill="#fff5db" d="M4.6 11h1v5.5h-1zm7.8 0h1v5.5h-1zM9 11h2.5v2.8H9z"/>
+          <path fill="#f8bf32" d="M6.5 13.8H9v3.7a2.5 2.5 0 0 1-2.5-2.5z"/>
+          <circle cx="9" cy="13.8" r="1" fill="#274683"/>
+        </symbol>
+      </svg>
+      <button id="language-trigger" type="button" aria-label="Language, English" data-es-label="Idioma, español" aria-haspopup="menu" aria-expanded="false" aria-controls="language-menu">
+        <svg class="language-flag" aria-hidden="true"><use href="#flag-en"/></svg>
+        <span class="language-code" data-es="ES">EN</span>
+        <svg class="language-chevron" width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="m3.5 6 4.5 4.5L12.5 6"/></svg>
+      </button>
+      <div class="nav-panel" id="language-menu" role="menu" aria-label="Language" data-es-label="Idioma" hidden>
+        <button type="button" lang="en" data-locale="en" role="menuitemradio" aria-checked="true" tabindex="-1">
+          <svg class="language-flag" aria-hidden="true"><use href="#flag-en"/></svg>English
+        </button>
+        <button type="button" lang="es" data-locale="es" role="menuitemradio" aria-checked="false" tabindex="-1">
+          <svg class="language-flag" aria-hidden="true"><use href="#flag-es"/></svg>Español
+        </button>
+      </div>
+    </div>
+    <button class="signup" type="button" data-preview><span data-es="Regístrate">Sign up</span> <img src="assets/signup-arrow.svg" alt=""></button>
+    <button class="signin" type="button" data-preview data-es="Inicia sesión">Sign in</button>
   </div>
 </nav>
 <dialog id="nav-preview" aria-labelledby="nav-preview-title">
   <h2 id="nav-preview-title"></h2><p id="nav-preview-copy"></p>
-  <form method="dialog"><button class="cta">Close</button></form>
+  <form method="dialog"><button class="cta" data-es="Cerrar">Close</button></form>
 </dialog>
 <main>
 <div class="hero">
 <canvas aria-hidden="true" id="trails"></canvas>
 <header>
 <h1>
-  <span class="screen-reader">Send. Grow. Build. </span>
+  <span class="screen-reader" data-es="Envía. Crece. Construye. ">Send. Grow. Build. </span>
   <span class="rotating-headline" aria-hidden="true">
-    <span>Send.</span>
-    <span>Grow.</span>
-    <span>Build.</span>
+    <span data-es="Envía.">Send.</span>
+    <span data-es="Crece.">Grow.</span>
+    <span data-es="Construye.">Build.</span>
   </span>
-  For the Latin<br> American Cepa.
+  <span data-es="Para nuestra">For the Latin</span><br> <span data-es="Cepa latina.">American Cepa.</span>
 </h1>
-<p>It’s more than a transaction. We empower you to build generational wealth for your family and loved ones.</p>
-<div class="actions"><button id="join">Sign up <img src="assets/signup-arrow.svg" alt=""></button><button id="download">Download app <img src="assets/signup-arrow.svg" alt=""></button></div></header>
+<p data-es="Haz más con cada envío. Con Cepa, construyes un patrimonio para tu familia y las próximas generaciones.">It’s more than a transaction. We empower you to build generational wealth for your family and loved ones.</p>
+<div class="actions"><button id="join"><span data-es="Regístrate">Sign up</span> <img src="assets/signup-arrow.svg" alt=""></button><button id="download"><span data-es="Descarga la app">Download app</span> <img src="assets/signup-arrow.svg" alt=""></button></div></header>
 <section id="estimate" class="quote" aria-labelledby="quote-title">
 
 <div class="glass">
-<h2 id="quote-title">Transfer estimate</h2>
+<h2 id="quote-title" data-es="Cotiza tu envío">Transfer estimate</h2>
 <div class="amounts">
-<div class="pane"><div class="origin"><img src="assets/us.png" alt="">United States</div>
-<label for="send">You send</label><button id="edit" type="button">✎ Edit</button><div class="money"><input id="send" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="1,000.00" aria-describedby="error"><span>USD</span></div>
+<div class="pane"><div class="origin"><img src="assets/us.png" alt=""><span data-es="Estados Unidos">United States</span></div>
+<label for="send" data-es="Envías">You send</label><button id="edit" type="button" data-es="✎ Editar">✎ Edit</button><div class="money"><input id="send" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="1,000.00" aria-describedby="error"><span>USD</span></div>
 <div class="presets"><button data-amount="100">$100</button><button data-amount="500">$500</button><button data-amount="1000">$1,000</button></div>
 </div>
 <div class="pane arrival">
 <button type="button" id="country" class="destination" role="combobox" aria-label="Destination country, Ecuador" aria-expanded="false" aria-haspopup="listbox" aria-controls="country-list">
   <img id="flag" src="assets/flags/ec.png" alt=""><span id="country-name">Ecuador</span><img class="chevron" src="assets/chevron.png" alt="">
 </button>
-<label for="received">Recipient gets</label>
+<label for="received" data-es="Recibe">Recipient gets</label>
 <div class="money"><output id="received">1,000.00</output><span id="receive-currency">USD</span></div>
 
 </div></div>
-<p id="exchange-rate"></p><p id="error" role="status" hidden>Enter a positive USD amount with up to two decimal places.</p>
-<div class="fees"><div><span>Transfer fee</span><span id="base"></span></div><div><span>Service fee (3%)</span><span id="service"></span></div><div><span>Total fees</span><strong id="fees"></strong></div><div class="total"><b>Total to pay</b><strong id="total"></strong></div></div>
-<button id="review" class="cta">Send money <img width="32" height="32" alt="" src="assets/arrow.png"></button>
+<p id="exchange-rate"></p><p id="error" role="status" hidden data-es="Ingresa un monto en USD mayor que cero con un máximo de dos decimales.">Enter a positive USD amount with up to two decimal places.</p>
+<div class="fees"><div><span data-es="Comisión de envío">Transfer fee</span><span id="base"></span></div><div><span data-es="Servicio (3 %)">Service fee (3%)</span><span id="service"></span></div><div><span data-es="Total de comisiones">Total fees</span><strong id="fees"></strong></div><div class="total"><b data-es="Total a pagar">Total to pay</b><strong id="total"></strong></div></div>
+<button id="review" class="cta"><span data-es="Enviar dinero">Send money</span> <img width="32" height="32" alt="" src="assets/arrow.png"></button>
 </div></section></div>
 <section class="card-zone" id="cards" aria-labelledby="card-title" data-kind="virtual">
   <div class="liquid-light" aria-hidden="true"></div>
   <div class="card-panel">
     <div class="card-copy">
-      <div class="kind-picker" role="group" aria-label="Card type">
+      <div class="kind-picker" role="group" aria-label="Card type" data-es-label="Tipo de tarjeta">
         <button type="button" data-kind="virtual" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5.5" y="2.5" width="13" height="19" rx="3"/><path d="M11 18.3h2"/></svg> Virtual</button>
-        <button type="button" data-kind="physical" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="3"/><path d="M2 10h20M6 15h3"/></svg> Physical</button>
+        <button type="button" data-kind="physical" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="3"/><path d="M2 10h20M6 15h3"/></svg> <span data-es="Física">Physical</span></button>
       </div>
       <p class="card-state" role="status"><span class="status-mark"></span><span id="card-availability">Available now</span></p>
       <div class="card-message" aria-live="polite" aria-atomic="true">
         <h2 id="card-title">Your card,<br><span>your way.</span></h2>
         <p id="card-description">Create a virtual card in the Cepa app and use it right away for online purchases and subscriptions.</p>
       </div>
-      <form id="card-waitlist" action="/api/waitlist" method="post" aria-label="Physical card waitlist" hidden novalidate>
+      <form id="card-waitlist" action="/api/waitlist" method="post" aria-label="Physical card waitlist" data-es-label="Lista de espera de la tarjeta física" hidden novalidate>
         <div class="waitlist-field">
-          <label class="screen-reader" for="waitlist-email">Email address</label>
-          <input id="waitlist-email" name="email" type="email" autocomplete="email" autocapitalize="none" spellcheck="false" required maxlength="254" placeholder="Email address" aria-describedby="waitlist-note waitlist-error">
+          <label class="screen-reader" for="waitlist-email" data-es="Correo electrónico">Email address</label>
+          <input id="waitlist-email" name="email" type="email" autocomplete="email" autocapitalize="none" spellcheck="false" required maxlength="254" placeholder="Email address" data-es-placeholder="Correo electrónico" aria-describedby="waitlist-note waitlist-error">
           <button type="submit"><span>Join the waitlist</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button>
         </div>
         <p id="waitlist-error" role="alert"></p>
-        <p id="waitlist-note" hidden>Preview only. Use a sample email address.</p>
+        <p id="waitlist-note" hidden data-es="Esta es una prueba. Usa un correo de ejemplo.">Preview only. Use a sample email address.</p>
         <div class="waitlist-success" role="status" tabindex="-1" hidden>
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 4.5 4.5L19 7"/></svg>
           <div><strong></strong><p></p></div>
-          <button type="button" class="waitlist-again">Try again</button>
+          <button type="button" class="waitlist-again" data-es="Volver a intentar">Try again</button>
         </div>
       </form>
     </div>
     <div class="card-view">
       <div class="deck-window">
-        <div id="deck" role="group" aria-label="Three Cepa card designs" aria-describedby="card-instructions"></div>
+        <div id="deck" role="group" aria-label="Three Cepa card designs" data-es-label="Tres diseños de la tarjeta Cepa" aria-describedby="card-instructions"></div>
       </div>
       <div class="deck-tools">
-        <button type="button" class="turn-btn" id="prev-card" aria-label="Previous design"><svg viewBox="0 0 24 24"><path d="m14.5 6-6 6 6 6"/></svg></button>
-        <div id="finishes" role="group" aria-label="Select a card design"></div>
-        <button type="button" class="turn-btn" id="next-card" aria-label="Next design"><svg viewBox="0 0 24 24"><path d="m9.5 6 6 6-6 6"/></svg></button>
+        <button type="button" class="turn-btn" id="prev-card" aria-label="Previous design" data-es-label="Diseño anterior"><svg viewBox="0 0 24 24"><path d="m14.5 6-6 6 6 6"/></svg></button>
+        <div id="finishes" role="group" aria-label="Select a card design" data-es-label="Elige un diseño de tarjeta"></div>
+        <button type="button" class="turn-btn" id="next-card" aria-label="Next design" data-es-label="Diseño siguiente"><svg viewBox="0 0 24 24"><path d="m9.5 6 6 6-6 6"/></svg></button>
       </div>
       <div class="deck-hint">
         <svg viewBox="0 0 28 22" aria-hidden="true"><path d="M9 6C4 6.7 1.5 8.6 1.5 11s4.1 5 12.5 5 12.5-2.6 12.5-5S23 6.7 18 6M10 13l3.8 3L10 19"/></svg>
-        <span>Drag to rotate</span><span class="hint-divider"></span>
-        <button id="turn-over" type="button">Flip card</button>
-        <button id="recenter" type="button" aria-label="Reset rotation" title="Reset rotation"><svg viewBox="0 0 24 24"><path d="M4 10a8 8 0 1 1 2 8M4 4v6h6"/></svg></button>
+        <span data-es="Arrastra para girar">Drag to rotate</span><span class="hint-divider"></span>
+        <button id="turn-over" type="button" data-es="Dar la vuelta">Flip card</button>
+        <button id="recenter" type="button" aria-label="Reset rotation" data-es-label="Restablecer posición" title="Reset rotation" data-es-title="Restablecer posición"><svg viewBox="0 0 24 24"><path d="M4 10a8 8 0 1 1 2 8M4 4v6h6"/></svg></button>
       </div>
-      <span class="screen-reader" id="card-instructions">Choose a design. Drag or use arrow keys to rotate. Hold Shift for the third axis. Double-click or press Home to reset.</span>
+      <span class="screen-reader" id="card-instructions" data-es="Elige un diseño. Arrastra o usa las flechas para girar. Mantén pulsada Mayús para girar en el tercer eje. Haz doble clic o pulsa Inicio para restablecer la posición.">Choose a design. Drag or use arrow keys to rotate. Hold Shift for the third axis. Double-click or press Home to reset.</span>
       <span class="screen-reader" id="deck-announcement" aria-live="polite"></span>
     </div>
   </div>
 </section>
 </main>
-<dialog id="summary" aria-labelledby="summary-title"><h2 id="summary-title">Transfer summary</h2><p id="route"></p><div id="summary-values" class="fees"></div><p class="note">This is an estimate. No money has been sent.</p><form method="dialog"><button class="cta">Back to estimate</button></form></dialog>
-<div id="country-list" role="listbox" aria-label="Destination country" hidden></div>
-<details id="controls" lang="es">
-  <summary aria-label="Personalizar" title="Personalizar">
+<dialog id="summary" aria-labelledby="summary-title"><h2 id="summary-title" data-es="Resumen del envío">Transfer summary</h2><p id="route"></p><div id="summary-values" class="fees"></div><p class="note" data-es="Esta es una cotización. No se ha enviado dinero.">This is an estimate. No money has been sent.</p><form method="dialog"><button class="cta" data-es="Volver a la cotización">Back to estimate</button></form></dialog>
+<div id="country-list" role="listbox" aria-label="Destination country" data-es-label="País de destino" hidden></div>
+<details id="controls">
+  <summary aria-label="Customize" data-es-label="Personalizar" title="Customize" data-es-title="Personalizar">
     <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M3 7h4m6 0h8M3 17h9m6 0h3"/><circle cx="10" cy="7" r="3"/><circle cx="15" cy="17" r="3"/></svg>
-    Personalizar <span aria-hidden="true">×</span>
+    <span class="control-label" data-es="Personalizar">Customize</span> <span aria-hidden="true">×</span>
   </summary>
   <div class="edit-inner">
     <details id="flow-tuner" open>
-      <summary>Flujo de luz</summary>
-      <label for="linesPerSide">Líneas por lado</label><output for="linesPerSide"></output>
+      <summary data-es="Flujo de luz">Light trails</summary>
+      <label for="linesPerSide" data-es="Líneas por lado">Lines per side</label><output for="linesPerSide"></output>
       <input id="linesPerSide" type="range" min="0" max="6" step="1">
-      <label for="centerRate">Líneas centrales por segundo</label><output for="centerRate"></output>
+      <label for="centerRate" data-es="Líneas centrales por segundo">Center lines per second</label><output for="centerRate"></output>
       <input id="centerRate" type="range" min="0" max="6" step="0.1">
-      <label for="gravity">Gravedad</label><output for="gravity"></output>
+      <label for="gravity" data-es="Gravedad">Gravity</label><output for="gravity"></output>
       <input id="gravity" type="range" min="0" max="180" step="0.01">
-      <label for="farWidthRatio">Ancho del tramo lejano</label><output for="farWidthRatio"></output>
+      <label for="farWidthRatio" data-es="Ancho del tramo lejano">Far section width</label><output for="farWidthRatio"></output>
       <input id="farWidthRatio" type="range" min="0.3" max="0.9" step="0.01">
-      <button type="button" id="flow-reset">Restablecer valores</button>
+      <button type="button" id="flow-reset" data-es="Restablecer valores">Reset values</button>
     </details>
     <!-- Standalone card editor -->
   </div>
 </details>
+<script src="locale.js"></script>
 <script src="trails.js"></script>
 <script src="destination.js"></script>
 <script src="quote.js"></script>

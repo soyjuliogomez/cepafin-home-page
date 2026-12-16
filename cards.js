@@ -79,6 +79,13 @@
     return {slot,solid,swatch,faces,edges,design};
   }
   const objects=designs.map(makeCard);
+  function announceDesign(){
+    const title=designs[active].title;
+    select('#deck-announcement').textContent=locale.text(
+      `${title} selected, ${active+1} of ${count}`,
+      `Tarjeta ${title} seleccionada, ${active+1} de ${count}`
+    );
+  }
   function refreshArtwork(){
     for(const {design,faces} of objects){
       for(const [i,side] of ['Front','Back'].entries()){
@@ -160,7 +167,7 @@
       solid.tabIndex=distance===0?0:-1;
       for(const e of [solid,swatch])e.setAttribute('aria-pressed',String(i===active));
     });
-    document.querySelector('#deck-announcement').textContent=designs[active].title+' selected, '+(active+1)+' of '+count;
+    announceDesign();
     section.dispatchEvent(new CustomEvent('designchange',{detail:{index:active,name:designs[active].title}}));
     animate();
   }
@@ -208,20 +215,34 @@
   select('#prev-card').onclick=()=>choose(active-1);
   select('#next-card').onclick=()=>choose(active+1);
   const kinds=section.querySelectorAll('.kind-picker button');
-  const virtualTitle=select('#card-title').innerHTML;
+  const title=select('#card-title');
   const virtualCopy=select('#card-description').textContent;
+  function updateCardCopy(){
+    const physical=section.dataset.kind==='physical';
+    const {text}=locale;
+    title.firstChild.textContent=physical ? text('From app','De la app') : text('Your card,','Tu tarjeta,');
+    title.querySelector('span').textContent=physical ? text('to wallet.','a tu cartera.') : text('your way.','a tu manera.');
+    select('#card-description').textContent=physical ? text(
+      'Want a physical Cepa card? Join the waitlist and we’ll email you when it’s ready to order.',
+      '¿Quieres tu tarjeta física Cepa? Únete a la lista de espera y te avisaremos por correo cuando puedas pedirla.'
+    ) : text(virtualCopy,'Crea tu tarjeta virtual en la app de Cepa y úsala al instante para compras en línea y suscripciones.');
+    select('#card-availability').textContent=physical ? text('Coming soon','Próximamente') : text('Available now','Disponible ahora');
+  }
+  locale.onChange(()=>{
+    updateCardCopy();
+    for(const {solid,design} of objects){
+      solid.setAttribute('aria-label',locale.text(design.title+' card','Tarjeta '+design.title));
+    }
+    announceDesign();
+  });
   kinds.forEach(button=>button.addEventListener('click',()=>{
     const type=button.dataset.kind;
     if(section.dataset.kind===type)return;
     section.dataset.kind=type;
     refreshArtwork();
     kinds.forEach(b=>b.setAttribute('aria-pressed',String(b===button)));
-    const physical=type==='physical';
-    select('#card-title').innerHTML=physical?'From app<br><span>to wallet.</span>':virtualTitle;
-    select('#card-description').textContent=physical?
-      'Want a physical Cepa card? Join the waitlist and we’ll email you when it’s ready to order.' : virtualCopy;
-    select('#card-availability').textContent=physical?'Coming soon':'Available now';
-    select('#card-waitlist').hidden=!physical;
+    updateCardCopy();
+    select('#card-waitlist').hidden=type!=='physical';
     resetPose();
     if(!motion.matches)section.querySelector('.card-message').animate([{opacity:.35,transform:'translateY(4px)'},{opacity:1,transform:'translateY(0)'}],{duration:260});
   }));

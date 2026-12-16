@@ -39,7 +39,8 @@ function refresh() {
   byId('received').textContent = quote ? quote.received.replace(/\.00$/, '').replace(/(\.\d)0$/, '$1') : '—';
   byId('received').toggleAttribute('data-wide', byId('received').textContent.length > 7);
   byId('receive-currency').textContent = destination.currency;
-  byId('exchange-rate').textContent = '1 USD = ' + destination.rate.toLocaleString('en-US') + ' ' + destination.currency + ' · Reference rate, Dec 1, 2026';
+  byId('exchange-rate').textContent = '1 USD = ' + destination.rate.toLocaleString('en-US') + ' ' + destination.currency +
+    locale.text(' · Reference rate, Dec 1, 2026', ' · Tasa de referencia, 1 dic 2026');
   updateSendWidth();
 }
 
@@ -61,11 +62,15 @@ country.addEventListener('change', refresh);
 byId('review').addEventListener('click', () => {
   const cents = readCents(send.value);
   if (cents === null) return;
-  byId('route').textContent = 'United States → ' + destination.name;
+  byId('route').textContent = locale.text('United States', 'Estados Unidos') + ' → ' + countryName(destination);
   const rows = byId('summary-values');
   rows.replaceChildren();
   const quote = quoteFor(cents);
-  for (const [label,value] of [['They receive',quote.received + ' ' + destination.currency],['Total fees',money(quote.fees) + ' USD'],['You pay',money(quote.total) + ' USD']]) {
+  for (const [label,value] of [
+    [locale.text('They receive','Recibe'), quote.received + ' ' + destination.currency],
+    [locale.text('Total fees','Total de comisiones'), money(quote.fees) + ' USD'],
+    [locale.text('You pay','Pagas'), money(quote.total) + ' USD']
+  ]) {
     const row = document.createElement('div');
     const title = document.createElement('span');
     const amount = document.createElement('strong');
@@ -76,4 +81,4 @@ byId('review').addEventListener('click', () => {
   }
   summary.showModal();
 });
-refresh();
+locale.onChange(refresh);

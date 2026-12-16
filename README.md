@@ -2,6 +2,14 @@
 
 Abre `index.html` en un navegador actual. El enlace **Cepa cards** del primer menú lleva a la sección. La página conserva el inicio, el cotizador de demostración y la navegación. No hay compilación ni dependencias de red.
 
+## Cambiar de idioma
+
+A la izquierda de **Sign up** o **Regístrate**, abre el botón de la bandera y elige **English** o **Español**. En pantallas pequeñas se ocultan las siglas. También puedes abrir el menú con Intro, recorrer las opciones con las flechas y cerrarlo con Esc.
+
+El idioma inicial es inglés. La preferencia se guarda en el navegador con la clave `cepafin.language` si el almacenamiento local está disponible. Cambiar de idioma conserva la cotización, el país de destino, la tarjeta elegida y los ajustes de animación. Las cantidades mantienen el formato de EE. UU. en ambos idiomas.
+
+En `index.html`, los atributos `data-es`, `data-es-label`, `data-es-title` y `data-es-placeholder` contienen las traducciones de textos y etiquetas. Los componentes con contenido dinámico usan `locale.text` y `locale.onChange` de `locale.js`.
+
 ## Probar la interacción
 
 - Haz clic en cualquiera de las tres tarjetas o elige un color. Las flechas recorren los diseños.
@@ -12,7 +20,7 @@ Abre `index.html` en un navegador actual. El enlace **Cepa cards** del primer me
 
 ## Ajustar el flujo de luz
 
-Abre **Personalizar** en la esquina inferior izquierda. En el móvil, toca el icono de ajustes en esa misma esquina. En **Flujo de luz** puedes cambiar la animación mientras la ves.
+Abre **Personalizar** (**Customize** en inglés) en la esquina inferior izquierda. En el móvil, toca el icono de ajustes en esa misma esquina. En **Flujo de luz** puedes cambiar la animación mientras la ves.
 
 - **Líneas por lado** controla cuántas líneas recorren cada borde, de 0 a 6.
 - **Líneas centrales por segundo** ajusta la frecuencia media de las estelas interiores. En pantallas estrechas se reduce para mantener el texto legible.
@@ -62,7 +70,7 @@ Las otras propiedades opcionales son `physicalBack`, `virtualFront` y `virtualBa
 
 ## Ajustes visuales
 
-- **Titular.** El hero alterna Send., Grow. y Build. en ese orden. Para ajustar el tiempo por palabra cambia `--word-interval` en `hero.css`. El valor inicial es 2,5 segundos. Si el dispositivo solicita reducir el movimiento, solo se muestra Send.
+- **Titular.** El hero alterna Send., Grow. y Build. en ese orden. En español alterna Envía., Crece. y Construye. Para ajustar el tiempo por palabra cambia `--word-interval` en `hero.css`. El valor inicial es 2,5 segundos. Si el dispositivo solicita reducir el movimiento, solo se muestra Send.
 
 - **Volumen e iluminación.** `cards.js` usa 10 unidades de escena por milímetro. El modelo representa 85,60 × 53,98 × 0,76 mm, con esquinas de 3,18 mm. Las dos caras y el canto se proyectan en perspectiva con CSS 3D. La posición de `light` está fija en la escena. La orientación de la tarjeta determina la intensidad, el brillo y la sombra. La escala de pantalla cambia según el contenedor.
 - **Cristal.** `cards.css` controla el panel, sus reflejos y el desenfoque. `assets/cards/liquid.svg` dibuja las formas del fondo. Un único lienzo animado recorre la sección y el hero.

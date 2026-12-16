@@ -1,17 +1,18 @@
 // UN operational rates per USD, effective 2026-12-01.
 // https://treasury.un.org/operationalrates/xsqlExRates.php
 const destinations = [
-  {name:'México', currency:'MXN', rate:19.513, flag:'assets/flags/mx.png'},
+  {name:'Mexico', es:'México', currency:'MXN', rate:19.513, flag:'assets/flags/mx.png'},
   {name:'Guatemala', currency:'GTQ', rate:7.645, flag:'assets/flags/gt.png'},
   {name:'Colombia', currency:'COP', rate:3501.78, flag:'assets/flags/co.png'},
   {name:'Honduras', currency:'HNL', rate:26.894, flag:'assets/flags/hn.png'},
-  {name:'Rep. Dominicana', currency:'DOP', rate:60.002, flag:'assets/flags/do.png'},
+  {name:'Dominican Republic', es:'Rep. Dominicana', currency:'DOP', rate:60.002, flag:'assets/flags/do.png'},
   {name:'El Salvador', currency:'USD', rate:1, flag:'assets/flags/sv.png'},
   {name:'Ecuador', currency:'USD', rate:1, flag:'assets/flags/ec.png'},
-  {name:'Perú', currency:'PEN', rate:3.47, flag:'assets/flags/pe.png'},
+  {name:'Peru', es:'Perú', currency:'PEN', rate:3.47, flag:'assets/flags/pe.png'},
   {name:'Venezuela', currency:'VES', rate:919.822, flag:'assets/flags/ve.png'}
 ];
 let destination = destinations.find(item => item.name === 'Ecuador');
+const countryName = item => locale.text(item.name, item.es || item.name);
 
 (() => {
   const button = document.getElementById('country');
@@ -29,7 +30,7 @@ let destination = destinations.find(item => item.name === 'Ecuador');
     flag.src = item.flag;
     const code = document.createElement('small');
     code.textContent = item.currency;
-    row.append(flag, document.createTextNode(item.name), code);
+    row.append(flag, document.createElement('span'), code);
     row.addEventListener('click', () => choose(index));
     list.append(row);
     return row;
@@ -70,12 +71,20 @@ let destination = destinations.find(item => item.name === 'Ecuador');
     button.setAttribute('aria-expanded','false');
     button.removeAttribute('aria-activedescendant');
   }
+  function showDestination() {
+    const name = countryName(destination);
+    document.getElementById('country-name').textContent = name;
+    button.setAttribute('aria-label', locale.text('Destination country, ', 'País de destino, ') + name);
+  }
+  locale.onChange(() => {
+    options.forEach((row,i) => { row.querySelector('span').textContent = countryName(destinations[i]); });
+    showDestination();
+  });
   function choose(index) {
     destination = destinations[index];
     options.forEach((row,i) => row.setAttribute('aria-selected', String(i === index)));
     document.getElementById('flag').src = destination.flag;
-    document.getElementById('country-name').textContent = destination.name;
-    button.setAttribute('aria-label', 'Destination country, ' + destination.name);
+    showDestination();
     close();
     button.focus({preventScroll:true});
     button.dispatchEvent(new Event('change'));
@@ -104,7 +113,7 @@ let destination = destinations.find(item => item.name === 'Ecuador');
     const normalize = value => value.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
     search = (now - lastKey < 700 ? search : '') + normalize(event.key);
     lastKey = now;
-    const index = destinations.findIndex(item => normalize(item.name).startsWith(search));
+    const index = destinations.findIndex(item => normalize(countryName(item)).startsWith(search));
     if (index >= 0) activate(index);
   });
   document.addEventListener('pointerdown', event => {

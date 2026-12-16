@@ -15,14 +15,30 @@
   again.hidden = !preview;
   if (preview) input.autocomplete = 'off';
 
+  const {text} = locale;
+  let issue = '';
+  function updateCopy() {
+    label.textContent = submit.disabled ? text('Joining…','Enviando…') : text('Join the waitlist','Apuntarme');
+    error.textContent = issue === 'invalid' ?
+      text('Enter a valid email address, like name@example.com.', 'Ingresa un correo válido, como nombre@ejemplo.com.') :
+      issue === 'unavailable' ? text('We couldn’t confirm your place. Please try again.', 'No pudimos confirmar tu inscripción. Vuelve a intentarlo.') : '';
+    confirmation.querySelector('strong').textContent = preview ?
+      text('Preview complete', 'Prueba completada') : text('You’re on the waitlist!', '¡Ya estás en la lista!');
+    confirmation.querySelector('p').textContent = preview ?
+      text('No email was sent or saved.', 'No se envió ni se guardó ningún correo.') :
+      text('We’ll email you when you can order your card.', 'Te avisaremos por correo cuando puedas pedir tu tarjeta.');
+  }
+  locale.onChange(updateCopy);
   function invalidEmail() {
     input.setAttribute('aria-invalid', 'true');
-    error.textContent = 'Enter a valid email address, like name@example.com.';
+    issue = 'invalid';
+    updateCopy();
     if (!form.hidden) input.focus({preventScroll:true});
   }
 
   input.addEventListener('input', () => {
     input.removeAttribute('aria-invalid');
+    issue = '';
     error.textContent = '';
   });
 
@@ -30,10 +46,6 @@
     fields.hidden = true;
     note.hidden = true;
     input.value = '';
-    confirmation.querySelector('strong').textContent =
-      preview ? 'Preview complete' : 'You’re on the waitlist!';
-    confirmation.querySelector('p').textContent =
-      preview ? 'No email was sent or saved.' : 'We’ll email you when you can order your card.';
     confirmation.hidden = false;
     if (!form.hidden) confirmation.focus({preventScroll:true});
   }
@@ -55,6 +67,7 @@
       invalidEmail();
       return;
     }
+    issue = '';
     error.textContent = '';
     input.removeAttribute('aria-invalid');
     if (preview) {
@@ -64,7 +77,7 @@
 
     form.setAttribute('aria-busy','true');
     input.readOnly = submit.disabled = true;
-    label.textContent = 'Joining…';
+    updateCopy();
     const controller = new AbortController();
     const timer = setTimeout(() => controller.abort(), 10000);
     try {
@@ -81,12 +94,12 @@
         throw new Error('Waitlist unavailable');
       }
     } catch {
-      error.textContent = 'We couldn’t confirm your place. Please try again.';
+      issue = 'unavailable';
     } finally {
       clearTimeout(timer);
       form.removeAttribute('aria-busy');
       input.readOnly = submit.disabled = false;
-      label.textContent = 'Join the waitlist';
+      updateCopy();
     }
   });
 })();
