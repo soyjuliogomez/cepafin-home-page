@@ -37,6 +37,7 @@ function refresh() {
     byId(key).textContent = quote ? money(quote[key]) + ' USD' : '—';
   }
   byId('received').textContent = quote ? quote.received.replace(/\.00$/, '').replace(/(\.\d)0$/, '$1') : '—';
+  byId('received').toggleAttribute('data-wide', byId('received').textContent.length > 7);
   byId('receive-currency').textContent = destination.currency;
   byId('exchange-rate').textContent = '1 USD = ' + destination.rate.toLocaleString('en-US') + ' ' + destination.currency + ' · Reference rate, Dec 1, 2026';
   updateSendWidth();

@@ -2,25 +2,13 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#f9feff"><title>Transfer estimate · Flamingo</title>
-<link rel="stylesheet" href="style.css"><script defer src="trails.js"></script><script defer src="destination.js"></script><script defer src="quote.js"></script>
-<link rel="stylesheet" href="nav.css"><script defer src="nav.js"></script>
+<meta name="theme-color" content="#410131"><title>Transfers &amp; cards · Cepafin</title>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="nav.css"><link rel="stylesheet" href="hero.css">
+<link rel="stylesheet" href="cards.css">
 </head>
 <body id="home">
-<svg width="0" height="0" aria-hidden="true" focusable="false" style="position:absolute;pointer-events:none" xmlns="http://www.w3.org/2000/svg">
-  <defs><filter id="nav-refraction" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
-    <feImage id="nav-lens-map" x="0" y="0" width="100%" height="100%" preserveAspectRatio="none" result="normals"/>
-    <feDisplacementMap in="SourceGraphic" in2="normals" scale="16.5" xChannelSelector="R" yChannelSelector="G" result="warm"/>
-    <feDisplacementMap in="SourceGraphic" in2="normals" scale="16" xChannelSelector="R" yChannelSelector="G" result="neutral"/>
-    <feDisplacementMap in="SourceGraphic" in2="normals" scale="15.5" xChannelSelector="R" yChannelSelector="G" result="cool"/>
-    <feColorMatrix in="warm" values="1 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 1 0" result="r"/>
-    <feColorMatrix in="neutral" values="0 0 0 0 0  0 1 0 0 0  0 0 0 0 0  0 0 0 1 0" result="g"/>
-    <feColorMatrix in="cool" values="0 0 0 0 0  0 0 0 0 0  0 0 1 0 0  0 0 0 1 0" result="b"/>
-    <feBlend in="r" in2="g" mode="screen" result="rg"/><feBlend in="rg" in2="b" mode="screen"/>
-  </filter></defs>
-</svg>
 <nav class="topnav" aria-label="Main navigation">
-  <div class="nav-glass" aria-hidden="true"></div>
   <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-groups" aria-label="Open navigation"><span></span><span></span></button>
   <div id="nav-groups" class="nav-groups"></div>
   <a class="nav-logo" href="#home" aria-label="Cepafin home"><img src="assets/cepafin-logo.svg" alt="Cepafin"></a>
@@ -33,30 +21,97 @@
   <h2 id="nav-preview-title"></h2><p id="nav-preview-copy"></p>
   <form method="dialog"><button class="cta">Close</button></form>
 </dialog>
-<main class="hero">
+<main>
+<div class="hero">
 <canvas aria-hidden="true" id="trails"></canvas>
-<header><h1>Step into your financial<br class="desktop"> world, <span class="hero-accent">the Cepa way.</span></h1><p>Reliable cross-border transfers engineered for speed</p></header>
+<header>
+<h1>
+  <span class="screen-reader">Send. Grow. Build. </span>
+  <span class="rotating-headline" aria-hidden="true">
+    <span>Send.</span>
+    <span>Grow.</span>
+    <span>Build.</span>
+  </span>
+  For the Latin<br> American Cepa.
+</h1>
+<p>It’s more than a transaction. We empower you to build generational wealth for your family and loved ones.</p>
+<div class="actions"><button id="join">Sign up <img src="assets/signup-arrow.svg" alt=""></button><button id="download">Download app <img src="assets/signup-arrow.svg" alt=""></button></div></header>
 <section id="estimate" class="quote" aria-labelledby="quote-title">
-<img class="coin coin-left" src="assets/coin.png" alt=""><img class="coin coin-right" src="assets/coin.png" alt="">
+
 <div class="glass">
 <h2 id="quote-title">Transfer estimate</h2>
 <div class="amounts">
 <div class="pane"><div class="origin"><img src="assets/us.png" alt="">United States</div>
-<label for="send">You send</label><div class="money"><input id="send" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="1,000.00" aria-describedby="error"><span>USD</span></div>
+<label for="send">You send</label><button id="edit" type="button">✎ Edit</button><div class="money"><input id="send" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="1,000.00" aria-describedby="error"><span>USD</span></div>
 <div class="presets"><button data-amount="100">$100</button><button data-amount="500">$500</button><button data-amount="1000">$1,000</button></div>
 </div>
 <div class="pane arrival">
 <button type="button" id="country" class="destination" role="combobox" aria-label="Destination country, Ecuador" aria-expanded="false" aria-haspopup="listbox" aria-controls="country-list">
   <img id="flag" src="assets/flags/ec.png" alt=""><span id="country-name">Ecuador</span><img class="chevron" src="assets/chevron.png" alt="">
 </button>
-<label for="received">They receive</label>
+<label for="received">Recipient gets</label>
 <div class="money"><output id="received">1,000.00</output><span id="receive-currency">USD</span></div>
-<p id="exchange-rate"></p>
+
 </div></div>
-<p id="error" role="status" hidden>Enter a positive USD amount with up to two decimal places.</p>
-<div class="fees"><div><span>Transfer fee</span><span id="base"></span></div><div><span>Service fee (3%)</span><span id="service"></span></div><div><span>Total fees</span><strong id="fees"></strong></div><div class="total"><b>You pay</b><strong id="total"></strong></div></div>
+<p id="exchange-rate"></p><p id="error" role="status" hidden>Enter a positive USD amount with up to two decimal places.</p>
+<div class="fees"><div><span>Transfer fee</span><span id="base"></span></div><div><span>Service fee (3%)</span><span id="service"></span></div><div><span>Total fees</span><strong id="fees"></strong></div><div class="total"><b>Total to pay</b><strong id="total"></strong></div></div>
 <button id="review" class="cta">Send money <img width="32" height="32" alt="" src="assets/arrow.png"></button>
-</div></section></main>
+</div></section></div>
+<section class="card-zone" id="cards" aria-labelledby="card-title" data-kind="virtual">
+  <div class="liquid-light" aria-hidden="true"></div>
+  <div class="card-panel">
+    <div class="card-copy">
+      <div class="kind-picker" role="group" aria-label="Card type">
+        <button type="button" data-kind="virtual" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5.5" y="2.5" width="13" height="19" rx="3"/><path d="M11 18.3h2"/></svg> Virtual</button>
+        <button type="button" data-kind="physical" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="3"/><path d="M2 10h20M6 15h3"/></svg> Physical</button>
+      </div>
+      <p class="card-state" role="status"><span class="status-mark"></span><span id="card-availability">Available now</span></p>
+      <div class="card-message" aria-live="polite" aria-atomic="true">
+        <h2 id="card-title">Your card,<br><span>your way.</span></h2>
+        <p id="card-description">Create a virtual card in the Cepa app and use it right away for online purchases and subscriptions.</p>
+      </div>
+      <form id="card-waitlist" action="/api/waitlist" method="post" aria-label="Physical card waitlist" hidden novalidate>
+        <div class="waitlist-field">
+          <label class="screen-reader" for="waitlist-email">Email address</label>
+          <input id="waitlist-email" name="email" type="email" autocomplete="email" autocapitalize="none" spellcheck="false" required maxlength="254" placeholder="Email address" aria-describedby="waitlist-note waitlist-error">
+          <button type="submit"><span>Join the waitlist</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button>
+        </div>
+        <p id="waitlist-error" role="alert"></p>
+        <p id="waitlist-note" hidden>Preview only. Use a sample email address.</p>
+        <div class="waitlist-success" role="status" tabindex="-1" hidden>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 4.5 4.5L19 7"/></svg>
+          <div><strong></strong><p></p></div>
+          <button type="button" class="waitlist-again">Try again</button>
+        </div>
+      </form>
+    </div>
+    <div class="card-view">
+      <div class="deck-window">
+        <div id="deck" role="group" aria-label="Three Cepa card designs" aria-describedby="card-instructions"></div>
+      </div>
+      <div class="deck-tools">
+        <button type="button" class="turn-btn" id="prev-card" aria-label="Previous design"><svg viewBox="0 0 24 24"><path d="m14.5 6-6 6 6 6"/></svg></button>
+        <div id="finishes" role="group" aria-label="Select a card design"></div>
+        <button type="button" class="turn-btn" id="next-card" aria-label="Next design"><svg viewBox="0 0 24 24"><path d="m9.5 6 6 6-6 6"/></svg></button>
+      </div>
+      <div class="deck-hint">
+        <svg viewBox="0 0 28 22" aria-hidden="true"><path d="M9 6C4 6.7 1.5 8.6 1.5 11s4.1 5 12.5 5 12.5-2.6 12.5-5S23 6.7 18 6M10 13l3.8 3L10 19"/></svg>
+        <span>Drag to rotate</span><span class="hint-divider"></span>
+        <button id="turn-over" type="button">Flip card</button>
+        <button id="recenter" type="button" aria-label="Reset rotation" title="Reset rotation"><svg viewBox="0 0 24 24"><path d="M4 10a8 8 0 1 1 2 8M4 4v6h6"/></svg></button>
+      </div>
+      <span class="screen-reader" id="card-instructions">Choose a design. Drag or use arrow keys to rotate. Hold Shift for the third axis. Double-click or press Home to reset.</span>
+      <span class="screen-reader" id="deck-announcement" aria-live="polite"></span>
+    </div>
+  </div>
+</section>
+</main>
 <dialog id="summary" aria-labelledby="summary-title"><h2 id="summary-title">Transfer summary</h2><p id="route"></p><div id="summary-values" class="fees"></div><p class="note">This is an estimate. No money has been sent.</p><form method="dialog"><button class="cta">Back to estimate</button></form></dialog>
 <div id="country-list" role="listbox" aria-label="Destination country" hidden></div>
+<script src="trails.js"></script>
+<script src="destination.js"></script>
+<script src="quote.js"></script>
+<script src="nav.js"></script>
+<script src="cards.js"></script>
+<script src="waitlist.js"></script>
 </body></html>

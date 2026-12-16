@@ -3,57 +3,24 @@
   const navigation = {
     Send: [
       { label: 'Transfer estimate', href: '#estimate' },
+      { label: 'Cepa cards', href: '#cards' },
       { label: 'My recipients', copy: 'Your saved recipients will appear here.' },
       { label: 'Transfer activity', copy: 'Track your recent transfers here.' }
     ],
-    Grow: [
-      { label: 'Savings goals', copy: 'Create and follow a savings goal here.' },
-      { label: 'Recurring savings', copy: 'Manage scheduled contributions here.' },
-      { label: 'Savings activity', copy: 'Review contributions to your goals here.' }
-    ],
-    Build: [
-      { label: 'Virtual card', copy: 'Your virtual card will appear here.' },
-      { label: 'Spending limits', copy: 'Set spending limits for your card here.' },
-      { label: 'Card activity', copy: 'Review recent card purchases here.' }
-    ]
+    Grow: [{label:'Business financing',copy:'Business financing is a preview.'}],
+    Build: [{label:'Home financing',copy:'Home financing is a preview.'}]
   };
 
   const nav = document.querySelector('.topnav');
-  // Rebuild the capsule's normal map only when its dimensions change.
-  if (window.ResizeObserver && CSS.supports('backdrop-filter', 'url(#nav-refraction)')) {
-    new ResizeObserver(() => {
-      const width = nav.clientWidth, height = nav.clientHeight;
-      if (!width || !height) return;
-      const map = document.createElement('canvas');
-      map.width = width;
-      map.height = height;
-      const context = map.getContext('2d');
-      if (!context) return;
-      const data = context.createImageData(width, height);
-      const radius = height / 2;
-      for (let y = 0; y < height; y++) {
-        for (let x = 0; x < width; x++) {
-          const dx = x - Math.max(radius, Math.min(x, width - radius));
-          const dy = y - radius;
-          const distance = Math.hypot(dx, dy);
-          const rim = Math.max(0, 1 - Math.abs(radius - distance) / 12);
-          const bend = 118 * rim * rim / (distance || 1);
-          const i = 4 * (y * width + x);
-          data.data[i] = 128 - bend * dx;
-          data.data[i + 1] = 128 - bend * dy;
-          data.data[i + 2] = 128;
-          data.data[i + 3] = 255;
-        }
-      }
-      context.putImageData(data, 0, 0);
-      document.getElementById('nav-lens-map').setAttribute('href', map.toDataURL());
-      nav.classList.add('has-refraction');
-    }).observe(nav);
-  }
+  // Keep white labels readable when the fixed bar passes over lighter content.
+  const updateTint = () => nav.classList.toggle('is-scrolled', window.scrollY > 64);
+  window.addEventListener('scroll', updateTint, {passive:true});
+  updateTint();
+
   const groups = document.querySelector('#nav-groups');
   const toggle = nav.querySelector('.nav-toggle');
   const preview = document.querySelector('#nav-preview');
-  const mobile = matchMedia('(max-width: 900px)');
+  const mobile = matchMedia('(max-width: 1120px)');
   const triggers = [];
   let focusAfterPreview;
   for (const [title, entries] of Object.entries(navigation)) {
@@ -62,7 +29,7 @@
     const trigger = document.createElement('button');
     trigger.type = 'button';
     trigger.className = 'nav-trigger';
-    trigger.textContent = title;
+    trigger.textContent = {Send:'Send to your Cepa', Grow:'Business Loans', Build:'Buy your home'}[title];
     const icon = document.createElement('img');
     icon.src = 'assets/nav-chevron.svg';
     icon.alt = '';
@@ -140,3 +107,11 @@
   });
   mobile.addEventListener('change', () => setDrawer(false));
 })();
+
+document.querySelector('#join').onclick = () => document.querySelector('.signup').click();
+document.querySelector('#edit').onclick = () => document.querySelector('#send').focus();
+document.querySelector('#download').onclick = () => {
+  document.querySelector('#nav-preview-title').textContent = 'Download app';
+  document.querySelector('#nav-preview-copy').textContent = 'App store links are unavailable in this preview.';
+  document.querySelector('#nav-preview').showModal();
+};
