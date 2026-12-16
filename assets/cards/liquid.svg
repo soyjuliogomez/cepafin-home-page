@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1100" preserveAspectRatio="none">
+  <defs>
+    <linearGradient id="gel" x2=".3" y2="1">
+      <stop stop-color="#fff8ff" stop-opacity=".14"/>
+      <stop offset=".18" stop-color="#fff" stop-opacity=".63"/>
+      <stop offset=".25" stop-color="#ffc0c9" stop-opacity=".43"/>
+      <stop offset=".53" stop-color="#ffdce6" stop-opacity=".08"/>
+      <stop offset=".76" stop-color="#e1cbfb" stop-opacity=".36"/>
+      <stop offset="1" stop-color="#e595ce" stop-opacity=".43"/>
+    </linearGradient>
+    <linearGradient id="rim" x2="1" y2=".24">
+      <stop stop-color="#fff" stop-opacity=".85"/><stop offset=".21" stop-color="#f690c3" stop-opacity=".64"/>
+      <stop offset=".43" stop-color="#fff"/><stop offset=".61" stop-color="#fee9e1"/>
+      <stop offset=".82" stop-color="#fff" stop-opacity=".91"/><stop offset="1" stop-color="#f29eb6"/>
+    </linearGradient>
+    <linearGradient id="wash" x2=".1" y2="1">
+      <stop stop-color="#f8acc4" stop-opacity=".56"/><stop offset=".32" stop-color="#ffcbce" stop-opacity=".31"/>
+      <stop offset=".59" stop-color="#fff4fc" stop-opacity=".42"/><stop offset=".89" stop-color="#f0c7eb" stop-opacity=".64"/><stop offset="1" stop-color="#d0b7f9" stop-opacity=".27"/>
+    </linearGradient>
+    <filter id="feather" x="-50%" width="200%" y="-50%" height="200%"><feGaussianBlur stdDeviation="16"/></filter>
+    <filter id="edge" x="-30%" width="160%" y="-45%" height="190%"><feGaussianBlur stdDeviation="4.5"/></filter>
+    <path id="band" d="M-160 524C80 424 141 833 523 867S1020 823 1213 595 1460 159 1730 281L1760 498C1503 320 1404 760 1141 934S444 954 182 811 -67 728-160 790Z"/>
+    <path id="bend" d="M-72 982C373 1080 574 701 979 872S1450 1143 1715 756L1675 566C1416 1191 1242 818 892 816S313 1029 18 857Z"/>
+    <path id="loop" d="M1290 119C1471 66 1642 200 1550 458S1435 905 1715 871L1741 181Z"/>
+  </defs>
+  <use href="#band" fill="#c858aa" opacity=".17" filter="url(#feather)" transform="translate(0 18)"/>
+  <use href="#band" fill="url(#gel)" stroke="url(#rim)" stroke-width="3"/>
+  <use href="#band" fill="none" stroke="#fff" stroke-width="11" filter="url(#edge)" opacity=".86" transform="translate(0 10)"/>
+  <use href="#bend" fill="url(#wash)" stroke="url(#rim)" stroke-width="4" opacity=".78"/>
+  <use href="#bend" fill="none" stroke="white" stroke-width="12" filter="url(#edge)" opacity=".8" transform="translate(0 -6)"/>
+  <use href="#loop" fill="url(#wash)" stroke="url(#rim)" stroke-width="5"/>
+  <use href="#loop" fill="none" stroke="white" stroke-width="14" opacity=".74" filter="url(#edge)" transform="translate(12 0)"/>
+  <path d="M-77 240C138 366 -57 581 187 698S717 638 753 421C734 600 401 785 210 701S103 288 -77 240" fill="url(#wash)" stroke="url(#rim)" stroke-width="4" opacity=".58"/>
+</svg>
